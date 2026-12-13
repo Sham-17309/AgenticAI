@@ -1,14 +1,14 @@
 from agents import Agent, Runner, WebSearchTool
-from dotenv import load_dotenv
+
 
 import os
 import asyncio
 
-load_dotenv()
 
-os.environ["OPENAI_API_KEY"] = os.getenv("OPENAI_API_KEY")
 
-MODEL = "gpt-4o-mini"
+#os.environ["OPENAI_API_KEY"] = os.getenv("OPENAI_API_KEY")
+
+MODEL = "qwen3:0.6b"
 
 weather_agent = Agent(
     name="Weather Agent",

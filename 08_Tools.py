@@ -1,8 +1,8 @@
-from dotenv import load_dotenv
+#from dotenv import load_dotenv
 from langchain_core.tools import tool
-from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 
-load_dotenv()
+#load_dotenv()
 
 @tool
 def calculate_sum(a: int, b: int) -> int:
@@ -10,7 +10,7 @@ def calculate_sum(a: int, b: int) -> int:
     return a + b
 
 
-model = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+model = ChatOllama(model="qwen3:0.6b", temperature=0)
 model_with_tools = model.bind_tools([calculate_sum])
 response = model_with_tools.invoke("What is 12 plus 30?")
 
